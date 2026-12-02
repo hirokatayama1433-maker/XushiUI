@@ -1,16 +1,18 @@
 @props([
     'href'   => null,
     'active' => false,
+    'name'   => null,
+    'icon'   => null,
 ])
 
 @once
 <style>
     .xushi-navtreeitem {
-        display: block;
+        display: flex;
+        align-items: center;
         width: 100%;
+        height: 36px;
         font-size: 14px;
-        padding: 0.375rem 0.5rem;
-        border-left: 1px solid var(--xushi-color-base-neutral);
         border-radius: var(--xushi-radius-field);
         transition: background 150ms ease, color 150ms ease;
         cursor: pointer;
@@ -21,7 +23,6 @@
         text-align: left;
         background: transparent;
         color: var(--xushi-color-base-content);
-        white-space: nowrap;
     }
 
     .xushisidebar .xushi-navtreeitem {
@@ -45,8 +46,19 @@
 <{{ $tag }}
     @if($href) href="{{ $href }}" @endif
     @if($tag === 'button') type="button" @endif
+    onclick="Xushi.Sidebar.closeMobile()"
     {{ $attributes->class([
         'xushi-navtreeitem',
         'xushi-navtreeitem--active' => $active,
     ]) }}
->{{ $slot }}</{{ $tag }}>
+>
+    @if($icon)
+        <div style="width:40px; height:40px; display:flex; justify-content:center; align-items:center; flex-shrink:0;">
+            <xushi:icon name="{{ $icon }}" size="18px"/>
+        </div>
+    @endif
+
+    <span style="flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">
+        {{ $name ?? $slot }}
+    </span>
+</{{ $tag }}>
