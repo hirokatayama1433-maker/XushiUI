@@ -1,0 +1,236 @@
+/* ============================================================
+|  xushi.css - XushiUI Design System
+|  1. TOKENS
+|  2. STRUCTURE
+|  3. ANIMATIONS
+============================================================ */
+
+/* ============================================================
+|  SECTION 1 - TOKENS
+============================================================ */
+
+:root {
+    --xushi-color-white: oklch(100% 0.00011 271.152);
+    --xushi-radius-box: var(--xushi-container-radius, 10px);
+    --xushi-radius-field: var(--xushi-control-radius, 10px);
+    --xushi-radius-selector: 4px;
+    --xushi-border-box: 1px;
+    --xushi-border-field: 1px;
+    --xushi-border-selector: 2px;
+    --xushi-size-field: 40px;
+    --xushi-size-selector: 20px;
+    --xushi-shadow: 0 8px 10px rgba(0, 0, 0, 0.08);
+    --xushi-gap-button: 0.5rem;
+    --xushi-padding-header: 0 1rem;
+    --xushi-gap-header: 0;
+    --sidebar-expanded-w: 260px;
+    --sidebar-collapsed-w: 52px;
+    --header-h: 50px;
+    --layout-transition: 200ms ease-in-out;
+    
+    
+    --xushi-z-mobile-backdrop: 1005;
+    --xushi-z-mobile-toggle: 1015;
+    --xushi-z-overlay-backdrop: 1000;
+    --xushi-z-drawer: 1010; 
+    --xushi-z-modal: 1020;
+    --xushi-z-dropdown: 1030;
+    --xushi-z-popover: 1040;
+    --xushi-z-tooltip: 1050;
+    --xushi-z-toast: 1060;
+    --xushi-z-shell-base:     2;
+    --xushi-z-shell-elevated: 3;
+
+    /* ── Semantic Colors ── */
+    --xushi-color-danger:           oklch(63% 0.32 25);
+    --xushi-color-danger-content:   oklch(98% 0.02 25);
+
+    --xushi-color-success:          oklch(75% 0.30 145);
+    --xushi-color-success-content:  oklch(12% 0.04 145);
+
+    --xushi-color-warning:          oklch(88% 0.27 95);
+    --xushi-color-warning-content:  oklch(15% 0.04 95);
+
+    --xushi-color-info:             oklch(70% 0.32 230);
+    --xushi-color-info-content:     oklch(98% 0.02 230);
+
+    /* ── Header ── */
+    --xushi-custom-header:          var(--xushi-color-header);
+    --xushi-custom-header-item-bg:  var(--xushi-color-base-neutral);
+
+    /* ── Sidebar ── */
+    --xushi-custom-sidebar:         var(--xushi-color-sidebar);
+    --xushi-custom-sidebar-item-bg: var(--xushi-color-sidebar);
+}
+/* ============================================================
+|  SECTION 2 - STRUCTURE
+============================================================ */
+
+:root {
+    --ease-out-smooth: cubic-bezier(0.16, 1, 0.3, 1);
+    --ease-in-smooth: cubic-bezier(0.4, 0, 1, 1);
+    --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+html, body {
+    margin: 0;
+    min-height: 100%;
+    background: var(--xushi-color-base-background);
+    color: var(--xushi-color-base-content);
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Noto Sans, Ubuntu, Cantarell, Helvetica Neue, sans-serif;
+    scroll-behavior: smooth;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+[x-cloak] {
+    display: none !important;
+}
+
+/* ── Scrollbar hide ── */
+.scrollbar-hide::-webkit-scrollbar { display: none; }
+.scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+/* ── Scrollbar styled (global XushiUI) ── */
+
+/* Firefox */
+* {
+    scrollbar-width: thin;
+    scrollbar-color: var(--xushi-color-accent) transparent;
+}
+
+/* Chromium / Safari */
+*::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+*::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+    background: var(--xushi-color-base-neutral);
+    border-radius: 9999px;
+    transition: background 150ms ease;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+    background: var(--xushi-color-base-neutral);
+}
+
+*::-webkit-scrollbar-corner {
+    background: transparent;
+}
+
+/* ── Root Layout ── */
+.xushimainlayout {
+    display: grid;
+    height: 100dvh;
+    width: 100vw;
+    overflow: hidden;
+    isolation: isolate;
+    grid-template-areas:
+        "sidebar header"
+        "sidebar main";
+    grid-template-columns: auto 1fr;
+    grid-template-rows: auto 1fr;
+    scroll-behavior: smooth;
+}
+
+.xushimainlayout2 {
+    display: grid;
+    height: 100dvh;
+    width: 100vw;
+    overflow: hidden;
+    isolation: isolate;
+    grid-template-areas:
+        "header header"
+        "sidebar main";
+    grid-template-columns: auto 1fr;
+    grid-template-rows: auto 1fr;
+    scroll-behavior: smooth;
+}
+
+
+/* ── Backdrop ── */
+.xushi-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: var(--xushi-z-overlay-backdrop);
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+}
+
+.xushi-overlay-wrapper {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    box-sizing: border-box;
+}
+
+/* ── Auth Shell ── */
+.xushi-auth-shell {
+    min-height: 100dvh;
+    display: grid;
+    place-items: center;
+    padding: 2rem;
+    box-sizing: border-box;
+}
+
+.xushi-auth-split-panel { display: none; }
+@media (min-width: 768px) {
+    .xushi-auth-split-panel { display: flex; }
+}
+
+/* ============================================================
+|  SECTION 3 - ANIMATIONS
+============================================================ */
+
+@keyframes xushi-modal-in    { from { opacity: 0; transform: translate(-50%, -48%) scale(0.97); } to { opacity: 1; transform: translate(-50%, -50%) scale(1); } }
+@keyframes xushi-modal-out   { from { opacity: 1; transform: translate(-50%, -50%) scale(1);    } to { opacity: 0; transform: translate(-50%, -52%) scale(0.97); } }
+@keyframes xushi-fade-in     { from { opacity: 0; } to { opacity: 1; } }
+@keyframes xushi-fade-out    { from { opacity: 1; } to { opacity: 0; } }
+@keyframes xushi-slide-down  { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes xushi-slide-up    { from { opacity: 1; transform: translateY(0);    } to { opacity: 0; transform: translateY(-6px); } }
+@keyframes xushi-bounce {
+    0%, 100% { transform: translateY(0);    animation-timing-function: ease-in-out; }
+    25%       { transform: translateY(-4px); animation-timing-function: ease-out; }
+    50%       { transform: translateY(0);    animation-timing-function: ease-in; }
+    75%       { transform: translateY(-3px); animation-timing-function: ease-out; }
+}
+
+/* ── Drawer direction keyframes ── */
+@keyframes xushi-drawer-in-left   { from { transform: translateX(-100%); } to { transform: translateX(0); } }
+@keyframes xushi-drawer-out-left  { from { transform: translateX(0); }     to { transform: translateX(-100%); } }
+@keyframes xushi-drawer-in-right  { from { transform: translateX(100%); }  to { transform: translateX(0); } }
+@keyframes xushi-drawer-out-right { from { transform: translateX(0); }     to { transform: translateX(100%); } }
+@keyframes xushi-drawer-in-top    { from { transform: translateY(-100%); } to { transform: translateY(0); } }
+@keyframes xushi-drawer-out-top   { from { transform: translateY(0); }     to { transform: translateY(-100%); } }
+@keyframes xushi-drawer-in-bottom { from { transform: translateY(100%); }  to { transform: translateY(0); } }
+@keyframes xushi-drawer-out-bottom{ from { transform: translateY(0); }     to { transform: translateY(100%); } }
+
+/* ── Animation utility classes ── */
+.xushi-modal-enter    { animation: xushi-modal-in   260ms var(--ease-out-smooth) forwards; }
+.xushi-modal-leave    { animation: xushi-modal-out  140ms var(--ease-in-smooth)  backwards; }
+.xushi-backdrop-enter { animation: xushi-fade-in    180ms var(--ease-out-smooth) forwards; }
+.xushi-backdrop-leave { animation: xushi-fade-out   120ms var(--ease-in-smooth)  backwards; }
+.xushi-drawer-enter-left   { animation: xushi-drawer-in-left    260ms var(--ease-out-smooth) forwards; }
+.xushi-drawer-leave-left   { animation: xushi-drawer-out-left   200ms var(--ease-in-smooth)  backwards; }
+.xushi-drawer-enter-right  { animation: xushi-drawer-in-right   260ms var(--ease-out-smooth) forwards; }
+.xushi-drawer-leave-right  { animation: xushi-drawer-out-right  200ms var(--ease-in-smooth)  backwards; }
+.xushi-drawer-enter-top    { animation: xushi-drawer-in-top     260ms var(--ease-out-smooth) forwards; }
+.xushi-drawer-leave-top    { animation: xushi-drawer-out-top    200ms var(--ease-in-smooth)  backwards; }
+.xushi-drawer-enter-bottom { animation: xushi-drawer-in-bottom  260ms var(--ease-out-smooth) forwards; }
+.xushi-drawer-leave-bottom { animation: xushi-drawer-out-bottom 200ms var(--ease-in-smooth)  backwards; }
+.xushi-dropdown-enter { animation: xushi-slide-down 180ms var(--ease-out-smooth) forwards; }
+.xushi-dropdown-leave { animation: xushi-slide-up   120ms var(--ease-in-smooth)  backwards; }
