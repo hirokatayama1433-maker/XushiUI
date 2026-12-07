@@ -164,10 +164,12 @@
     $fg = $color ?? ($active ? 'var(--xushi-color-base-content)' : 'var(--xushi-color-sidebar-content)');
     $rad = $radius ?? 'var(--xushi-radius-field)';
     $baseStyle = "
+        margin-left: 2px;
+        margin-right: 2px;
         height: 36px;
         display: flex;
         align-items: center;
-        width: 100%;
+        width: calc(100% - 4px);
         border-radius: {$rad};
         cursor: pointer;
         transition: background 150ms ease, color 150ms ease;
@@ -238,7 +240,7 @@
             }
         "
     >
-        <div style="flex-shrink:0; width:40px; height:40px; display:flex; justify-content:center; align-items:center;">
+        <div style="flex-shrink:0; width:40px; height:36px; display:flex; justify-content:center; align-items:center;">
             <xushi:icon name="{{ $icon }}" size="18px"/>
         </div>
 
@@ -259,7 +261,7 @@
     {{-- Expanded in-place children --}}
     <div
         class="navtree-items"
-        style="position:relative; padding-top:4px;"
+        style="position:relative; top:4px;"
     >
         <div class="navtree-items-content" style="display:flex; flex-direction:column; gap:4px; padding-left:38px; position:relative;">
             <span

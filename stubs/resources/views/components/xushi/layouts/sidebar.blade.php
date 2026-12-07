@@ -335,7 +335,7 @@
 
         <div
             class="scrollbar-hide"
-            style="flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 8px; overflow-y: auto;"
+            style="flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 8px; overflow-y: auto; padding-top:2px;"
             onscroll="xushiSidebarScrollCheck(this)"
         >
             {{ $slot }}

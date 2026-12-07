@@ -85,10 +85,12 @@
     $pad = $padding ?? '0px';
     $accentColor = $accent ?? 'var(--xushi-color-accent)';
     $baseStyle = "
+        margin-left: 2px;
+        margin-right: 2px;
         height: 36px;
         display: flex;
         align-items: center;
-        width: 100%;
+        width: calc(100% - 4px);
         border-radius: {$rad};
         cursor: pointer;
         transition: background 150ms ease, color 150ms ease;
@@ -129,7 +131,7 @@
     >
         {{-- Icon --}}  
         @if($icon)
-            <div style="width:40px; height:40px; display:flex; justify-content:center; align-items:center; flex-shrink:0;">
+            <div style="width:40px; height:36px; display:flex; justify-content:center; align-items:center; flex-shrink:0;">
                 <xushi:icon name="{{ $icon }}" size="18px"/>
             </div>
         @endif
