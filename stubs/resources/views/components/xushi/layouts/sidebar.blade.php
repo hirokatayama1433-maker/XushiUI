@@ -22,6 +22,7 @@
     'shadow' => 'var(--xushi-effect-shadow)',
     'background' => 'var(--xushi-color-base-background-plus)',
     'bordercolor' => 'var(--xushi-color-base-neutral)',
+    'backdrop-blur'=> 'var(--xushi-effect-blur)',
 ])
 
 @once
@@ -45,7 +46,7 @@
             width: var(--sidebar-expanded-w);
             transition: none;
             overflow: visible;
-            
+            backdrop-filter: blur(var(--xushi-effect-blur));
             
         }
 
@@ -259,6 +260,7 @@
             transition: right var(--layout-transition), background 150ms ease;
             padding: 0;
             appearance: none;
+            backdrop-filter: blur(calc(var(--xushi-effect-blur) * 5));
         }
 
         .xushi-sidebar-edge-toggle:hover {
